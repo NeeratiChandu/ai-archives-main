@@ -24,6 +24,7 @@ export default function UploadForm() {
         setMessage('Upload failed. Check the file and try again.');
       }
     } catch (error) {
+      console.error('Upload error:', error);
       setMessage('Error uploading conversation.');
     }
     setUploading(false);
