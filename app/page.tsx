@@ -210,7 +210,7 @@
 
 // export default Home;
 
-
+export const dynamic = "force-dynamic";
 import { HelpCircle } from 'lucide-react';
 import { Card, CardContent, CardFooter } from '@/components/ui/card';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
@@ -219,6 +219,7 @@ import { Button } from '@/components/ui/button';
 import { ConversationRecord } from '@/lib/db/types';
 import Link from 'next/link';
 import UploadForm from './components/UploadForm';  // Import the client component
+
 
 /**
  * Interface for the conversation data displayed in cards
@@ -240,8 +241,7 @@ interface ConversationCardData {
  */
 async function fetchConversations(): Promise<ConversationRecord[]> {
   try {
-    const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000'}/api/conversation`, {
-      method: 'GET',
+    const response = await fetch(`${process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : ''}/api/conversation`, {
       headers: {
         'Content-Type': 'application/json',
       },
